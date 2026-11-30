@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bucketlist + Achievement unlocked</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="strip-pagina">
+    <header class="strip-header">
+      <div class="header-top-rij">
+        <div class="strip-label">Stripverhaal</div>
+        <button type="button" id="thema-knop" class="thema-knop" aria-pressed="false">
+          🌙 Donkere modus
+        </button>
+      </div>
+
+      <h1 class="strip-titel">Gekozen quest: <span>Bucketlist + Achievement unlocked</span></h1>
+      <p class="strip-intro">
+        <strong>Welkom in mijn verhaal!</strong> Van een spannende nieuwe start 16 jaar geleden tot trots staan waar ik nu ben — en mijn volgende grote droom: het prachtige Azië ontdekken en daar het lekkerste eten proeven.
+      </p>
+    </header>
+
+    <section class="strip-grid" aria-label="Stripverhaal in 5 scènes">
+      <!-- Vak 1 | Camerahoek: Overzichtsshot — om mijn hele droombestemming in één keer te laten zien. -->
+      <article class="strip-vak">
+        <div class="plaatje-kader">
+          <h2 class="vertel-blok">Scène 1: Azië</h2>
+          <img src="Map_of_Asia.svg.webp" alt="Kaart van Azië als grote droombestemming op mijn bucketlist">
+          <div class="tekstballon rechts-onder">Ooit ga ik dit hele continent ontdekken!</div>
+        </div>
+        <div class="strip-tekst">
+          <p class="verhaal-zin">Mijn grote droom: ooit het mooie continent Azië ontdekken en daar het echte eten proeven.</p>
+        </div>
+      </article>
+
+      <!-- Vak 2 | Camerahoek: Kikvorsperspectief — om een stukje Aziatisch stadsbeeld groot en indrukwekkend in beeld te brengen. -->
+      <article class="strip-vak">
+        <div class="plaatje-kader">
+          <h2 class="vertel-blok">Scène 2: Stad</h2>
+          <img src="464_JZARINS_CNT_Osaka_132-(1).webp" alt="Verlichte straten in Osaka, Japan, die laten zien hoe indrukwekkend Azië is">
+          <span class="strip-sfx">WOAH!</span>
+          <div class="tekstballon links-onder">Osaka staat bovenaan mijn lijstje!</div>
+        </div>
+        <div class="strip-tekst">
+          <p class="verhaal-zin">Dit is een van de steden in Azië, Osaka, waar ik heel erg graag een keer naartoe wil.</p>
+        </div>
+      </article>
+
+      <!-- Vak 3 | Camerahoek: Medium shot — om een tafel vol met verschillend Aziatisch eten goed te laten zien. -->
+      <article class="strip-vak">
+        <div class="plaatje-kader">
+          <h2 class="vertel-blok">Scène 3: Eten</h2>
+          <img src="wang1.jpg" alt="Tafel vol verschillende Aziatische gerechten die ik graag in Azië zelf wil proeven">
+          <span class="strip-sfx">YUM!</span>
+          <div class="tekstballon rechts-onder">Hier eet ik het al graag, straks in het echt!</div>
+        </div>
+        <div class="strip-tekst">
+          <p class="verhaal-zin">Dit is een grof beeld van het eten in Azië, en wat ik lekker vind.</p>
+        </div>
+      </article>
+
+      <!-- Vak 4 | Camerahoek: Ooghoogte — zodat de lezer mijn reis en nieuwe start van dichtbij meebeleeft. -->
+      <article class="strip-vak">
+        <div class="plaatje-kader">
+          <h2 class="vertel-blok">Scène 4: New Beginning</h2>
+          <img src="1000000222.jpeg" alt="Doorzetten om steeds verder te komen en mijn dromen dichterbij te halen">
+          <div class="tekstballon links-onder">16 jaar geleden begon hier mijn avontuur...</div>
+        </div>
+        <div class="strip-tekst">
+          <p class="verhaal-zin">16 jaar geleden kwam ik hiernaartoe, een compleet nieuwe start met veel uitdagingen.</p>
+        </div>
+      </article>
+
+      <!-- Vak 5 | Camerahoek: Medium close-up — om mijn trotse houding en mijlpaal duidelijk vast te leggen. -->
+      <article class="strip-vak vak-breed">
+        <div class="plaatje-kader">
+          <h2 class="vertel-blok">Scène 5: Resultaat</h2>
+          <img src="c45c4273-7da9-4fd0-8b81-4a0aab9fd737.jpeg" alt="Ik sta trots in een witte jas met rode wapenschildjes nadat ik mijn mijlpaal heb bereikt">
+          <span class="strip-sfx groot">ACHIEVEMENT UNLOCKED!</span>
+          <div class="tekstballon rechts-onder">Trots op waar ik nu sta — en straks op naar Azië!</div>
+        </div>
+        <div class="strip-tekst">
+          <p class="verhaal-zin">Nooit gedacht dat ik het zo ver zou schoppen op school. Ik ben trots op wie ik ben!</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const themaKnop = document.getElementById('thema-knop');
+    const htmlElement = document.documentElement;
+
+    function stelThemaIn(isDonker) {
+      if (isDonker) {
+        htmlElement.setAttribute('data-theme', 'dark');
+        themaKnop.textContent = '☀️ Lichte modus';
+        themaKnop.setAttribute('aria-pressed', 'true');
+        localStorage.setItem('strip-thema', 'dark');
+      } else {
+        htmlElement.removeAttribute('data-theme');
+        themaKnop.textContent = '🌙 Donkere modus';
+        themaKnop.setAttribute('aria-pressed', 'false');
+        localStorage.setItem('strip-thema', 'light');
+      }
+    }
+
+    // Laad eerder gekozen thema
+    if (localStorage.getItem('strip-thema') === 'dark') {
+      stelThemaIn(true);
+    }
+
+    // Wissel bij klikken op de knop
+    themaKnop.addEventListener('click', () => {
+      const nuDonker = htmlElement.getAttribute('data-theme') === 'dark';
+      stelThemaIn(!nuDonker);
+    });
+  </script>
+</body>
+</html>
